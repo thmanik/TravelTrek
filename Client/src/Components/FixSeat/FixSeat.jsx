@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import {
   Button,
   FormControlLabel,
@@ -18,34 +19,30 @@ import useSeats from "../../hooks/useSeats";
 import Swal from "sweetalert2";
 import { Helmet } from "react-helmet-async";
 
-// Define the FixSeat component
+
 const FixSeat = () => {
-  // Initialize react-hook-form
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm();
 
-  // Fetch seat data using custom hook
   const { allSeats } = useSeats();
 
-  // Get data from react-router-dom
   const thesis = useLoaderData();
 
-  // State variables for selected and confirmed seats
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [confirmedSeats, setConfirmedSeats] = useState([]);
 
-  // State variable for selected gender
   const [selectedGender, setSelectedGender] = useState("");
 
-  // State variables for reservation data
   const [reservationData, setReservationData] = useState(null);
+  
+  
+  const [fetchTrigger, setFetchTrigger] = useState(0); 
 
-  // Form submission handler
   const onSubmit = (data, e) => {
-    // Prepare data for API request
+    
     const storedata = {
       departureDate: data?.departureDate,
       pickupPoint: data?.pickupPoint,
@@ -60,9 +57,9 @@ const FixSeat = () => {
       seatIds: selectedSeats,
     };
 
-    // Check if any seat is selected
+    
     if (selectedSeats.length > 0) {
-      // Show confirmation dialog using SweetAlert
+      
       Swal.fire({
         title: "Are you sure?",
         text: "You won't be able to revert this!",
@@ -73,7 +70,7 @@ const FixSeat = () => {
         confirmButtonText: "Yes, Confirm it!",
       }).then((result) => {
         if (result.isConfirmed) {
-          // Make API request for seat reservation
+          
           fetch("https://bus-server-ucdk.onrender.com/seat-reservation", {
             method: "POST",
             headers: {
@@ -83,40 +80,42 @@ const FixSeat = () => {
           })
             .then((res) => res.json())
             .then((result) => {
-              // Handle API response
+            
               console.log(result);
               if (result.insertedId) {
-                // Show success message using SweetAlert
+              
                 Swal.fire({
                   title: "Confirmed!",
                   text: "Your Seat has been Booked.",
                   icon: "success",
                 });
-    
-                // Reset the form
+                
+               
+                setFetchTrigger(prev => prev + 1); 
+                
                 e.target.reset();
               }
             });
         } else if (result.dismiss === Swal.DismissReason.cancel) {
-          // If the user clicks the cancel button, unselect the seats
+          
           setSelectedSeats([]);
         }
       });
     } else {
-      // If no seat is selected, show an error toast
+      
       toast.error("No Seat Selected ..!");
       return;
     }
     
 
-    // Update the confirmed seats state
+    
     setConfirmedSeats([...confirmedSeats, ...selectedSeats]);
 
-    // Reset the selected seats for the current confirmation
+    
     setSelectedSeats([]);
   };
 
-  // Fetch reservation data using useEffect
+  
   useEffect(() => {
     fetch(`https://bus-server-ucdk.onrender.com/resarvedSeat/${thesis?._id}`)
       .then((response) => response.json())
@@ -130,22 +129,22 @@ const FixSeat = () => {
       .catch((error) =>
         console.error("Error fetching reservation data:", error)
       );
-  }, [thesis?._id, reservationData,]);
+  }, [thesis?._id, fetchTrigger]); 
 
-  // Handle seat click event
+  
   const handleSeatClick = (seatId) => {
-    // Check if the seat is confirmed
+    
     const isSeatConfirmed = confirmedSeats.includes(seatId);
 
-    // If confirmed, do nothing
+    
     if (isSeatConfirmed) {
       return;
     }
 
-    // Check if the seat is already selected
+  
     const isSeatSelected = selectedSeats.includes(seatId);
 
-    // If selected, remove it; otherwise, add it to the array
+    
     if (isSeatSelected) {
       setSelectedSeats(selectedSeats.filter((id) => id !== seatId));
     } else {
@@ -165,21 +164,6 @@ const FixSeat = () => {
           
         >
           <Grid container spacing={2}>
-            {/* <Grid item xs={12}>
-            <TextField
-              className="w-full"
-              label="Departure Date"
-              {...register("departureDate")}
-              defaultValue={thesis?.departureDate}
-              InputLabelProps={{
-                shrink: true,
-              }}
-              readOnly={true}
-            />
-            {errors.date && (
-              <span className="text-red-700">This field is required</span>
-            )}
-          </Grid> */}
 
             <Grid item xs={12}>
               <TextField
@@ -292,147 +276,170 @@ const FixSeat = () => {
         {/* bus seat======================================> */}
 
         <div>
-  <div className="plane ps-7 py-3 w-full">
-    <ol>
-      <li>
-        <ol className="seats">
-          <li className="frontSiteofBus">
-            <h3 className="font-extrabold">Door</h3>
-          </li>
-          <li className="frontSiteofBus">
-            <img
-              className="steering-wheel"
-              src="https://i.ibb.co.com/VWzzx4rT/steering-wheel.png"
-              alt=""
-            />
-          </li>
-        </ol>
-      </li>
+          <div className="plane ps-7 py-3 w-full">
+            <ol>
+              <li>
+                <ol className="seats">
+                  <li className="frontSiteofBus">
+                    <h3 className="font-extrabold">Door</h3>
+                  </li>
+                  <li className="frontSiteofBus">
+                    <img
+                      className="steering-wheel"
+                      src="https://i.ibb.co.com/PvLYXm51/steeringwheel.png"
+                      alt=""
+                    />
+                  </li>
+                </ol>
+              </li>
 
-      {/* all seats */}
-      <div>
-        <ul>
-          {allSeats.map((row) => (
-            <li key={row.row}>
-              <ol className="seats gap-1">
-                {row.seats.map((seat) => {
-                  const isSeatSelected = selectedSeats.includes(seat.id);
+              {/* all seats */}
+              <div>
+                <ul>
+                  {allSeats.map((row) => (
+                    <li key={row.row}>
+                      <ol className="seats gap-1">
+                        {row.seats.map((seat) => {
+                          const isSeatSelected = selectedSeats.includes(seat.id);
 
-                  // Check if the seat is reserved for a specific gender
-                  const reservation =
-                    reservationData &&
-                    reservationData.find((reservation) =>
-                      reservation.seatIds.includes(seat.id)
-                    );
+                          const reservation = Array.isArray(reservationData)
+                            ? reservationData.find((r) => r.seatIds?.includes(seat.id))
+                            : null;
 
-                  // Set seat image style based on reservation
-                  const seatImageStyle = {
-                    backgroundColor: "",
-                    borderRadius: "8px",
-                    border: isSeatSelected ? "2px solid #000" : "none",
-                    cursor: isSeatSelected ? "context-menu" : "pointer",
-                  };
+                          let seatColor = "";
+                          let borderRadius="0";
+                          let isButtonDisabled = false;
+                         const finalBorderRadius = (isSeatSelected || reservation) ? "50%" : "0";
+                          if (reservation) {
+                            isButtonDisabled = true;
+                            
+                            
+                            switch (reservation.gender) {
+                              case "Male":
+                                seatColor = "#544bb99a";
+                                borderRadius ="50%" ;
+                                break;
+                              case "Female":
+                                seatColor = "#F6B1CE"; 
+                                borderRadius ="50%" ;
+                                break;
+                              case "Others":
+                                seatColor = "#2b75768b"; 
+                                break;
+                              default:
+                                seatColor = "#cccccc"; 
+                                break;
+                            }
+                          }
 
-                  // Set button disabled state for each gender
-                  let isButtonDisabled = false;
-                  if (reservation) {
-                    if (reservation.gender === "Male") {
-                      seatImageStyle.backgroundColor = "#9797D5";
-                      isButtonDisabled = true;
-                    } else if (reservation.gender === "Female") {
-                      seatImageStyle.backgroundColor = "#FA99BC";
-                      isButtonDisabled = true;
-                    } else if (reservation.gender === "Others") {
-                      seatImageStyle.backgroundColor = "#8BB3B4";
-                      isButtonDisabled = true;
-                    }
-                  }
+                          // Apply selection color (overrides reserved color while selecting)
+                          if (isSeatSelected) {
+                            seatColor = "#cccccc"; 
+                          }
+                          
+                          
+                          const seatImageStyle = {
+                            backgroundColor: seatColor,
 
-                  return (
-                    <li key={seat.id} className="seat cursor-pointer mb-1">
-                      <img
-                        src={seat.imageSrc}
-                        alt=""
-                        style={seatImageStyle}
-                        onClick={() =>
-                          !isButtonDisabled && handleSeatClick(seat.id)
-                        }
-                      />
+                             borderRadius: finalBorderRadius,
+                            border: isSeatSelected ? "2px  solid #000" : "none", 
+                          };
+
+                          
+                          const listItemStyle = {
+                            cursor: isButtonDisabled ? "not-allowed" : "pointer",
+                          };
+
+                          return (
+                            
+                            <li
+                              key={seat.id}
+                              className="seat mb-1"
+                              style={listItemStyle}
+                              onClick={() =>
+                                !isButtonDisabled && handleSeatClick(seat.id)
+                              }
+                            >
+                              <img
+                                src={seat.imageSrc}
+                                alt=""
+                                style={seatImageStyle} // <<< APPLY THE GENDER-BASED STYLE HERE
+                              />
+                            </li>
+                          );
+                        })}
+                      </ol>
                     </li>
-                  );
-                })}
-              </ol>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </ol>
+                  ))}
+                </ul>
+              </div>
+            </ol>
 
-    <Divider fullWidth />
-    <Box
-      textAlign="center"
-      className="demoseat"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      marginTop="35px"
-      marginBottom="20px"
-      gap="15px"
-      flexWrap="wrap" // Allow items to wrap on smaller screens
-    >
-      <h5 className="font-bold text-[#143f40] w-full text-center">Seat Indicator</h5>
-      
-      {/* available seat */}
-      <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
-        <img
-          style={{ borderRadius: "45%" }}
-          src="https://i.ibb.co.com/m57QzfzM/seat.png"
-          alt=""
-        />
-        <p>available</p>
-      </Box>
+            <Divider fullWidth />
+            <Box
+              textAlign="center"
+              className="demoseat"
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
+              marginTop="35px"
+              marginBottom="20px"
+              gap="15px"
+              flexWrap="wrap" 
+            >
+              <h5 className="font-bold text-[#143f40] w-full text-center">Seat Indicator</h5>
+              
+              {/* available seat */}
+              <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
+                <img
+                  style={{ borderRadius: "45%" }}
+                  src="https://i.ibb.co.com/m57QzfzM/seat.png"
+                  alt=""
+                />
+                <p>available</p>
+              </Box>
 
-      {/* when this seat is for female */}
-      <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
-        <img
-          style={{
-            backgroundColor: "#f76399a6",
-            borderRadius: "45%",
-          }}
-          src="https://i.ibb.co/9whMc4Q/seat.png"
-          alt=""
-        />
-        <p>Female</p>
-      </Box>
+              {/* when this seat is for female */}
+              <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
+                <img
+                  style={{
+                    backgroundColor: "#F6B1CE",
+                    borderRadius: "45%",
+                  }}
+                  src="https://i.ibb.co.com/m57QzfzM/seat.png"
+                  alt=""
+                />
+                <p>Female</p>
+              </Box>
 
-      {/* when this seat is for male */}
-      <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
-        <img
-          style={{
-            backgroundColor: "#544bb99a",
-            borderRadius: "45%",
-          }}
-          src="https://i.ibb.co/9whMc4Q/seat.png"
-          alt=""
-        />
-        <p>Male</p>
-      </Box>
+              {/* when this seat is for male */}
+              <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
+                <img
+                  style={{
+                    backgroundColor: "#544bb99a",
+                    borderRadius: "45%",
+                  }}
+                  src="https://i.ibb.co.com/m57QzfzM/seat.png"
+                  alt=""
+                />
+                <p>Male</p>
+              </Box>
 
-      {/* when this seat is for others */}
-      <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
-        <img
-          style={{
-            backgroundColor: "#2b75768b",
-            borderRadius: "45%",
-          }}
-          src="https://i.ibb.co/9whMc4Q/seat.png"
-          alt=""
-        />
-        <p>Others</p>
-      </Box>
-    </Box>
-  </div>
-</div>
+              {/* when this seat is for others */}
+              <Box className="flex flex-col items-center w-1/4 sm:w-1/5 md:w-1/6">
+                <img
+                  style={{
+                    backgroundColor: "#2b75768b",
+                    borderRadius: "45%",
+                  }}
+                  src="https://i.ibb.co.com/m57QzfzM/seat.png"
+                  alt=""
+                />
+                <p>Others</p>
+              </Box>
+            </Box>
+          </div>
+        </div>
 
 
         <ToastContainer />

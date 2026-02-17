@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import {
@@ -15,9 +17,9 @@ import { Helmet } from "react-helmet-async";
 function FindTicket() {
   const { control, setValue } = useForm();
 
-  // Retrieve data from local storage
+  
   const storedData = JSON.parse(localStorage.getItem("formData")) || {};
-  // console.log("Stored Data:", storedData);
+ 
 
   useEffect(() => {
     Object.entries(storedData).forEach(([key, value]) => {
@@ -30,16 +32,16 @@ function FindTicket() {
   const [tickets, setTickets] = useState([]);
 
   useEffect(() => {
-    fetch("https://bus-server-ucdk.onrender.com/ticket") // Replace with your actual endpoint
+    fetch("https://bus-server-ucdk.onrender.com/ticket")
       .then((res) => res.json())
       .then((data) => {
-        // Assuming the array of tickets is in the response
+        
         setTickets(data || []);
       })
       .catch((error) => console.error("Error fetching data:", error));
   }, []);
 
-  // Convert the tickets array to options format required by react-select
+
   const ticketOptions = tickets.map((ticket) => ({
     value: ticket.name,
     label: ticket.name,

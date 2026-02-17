@@ -14,7 +14,7 @@ import { AuthContext } from "../Providers/AuthProvider/AuthProvider";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
-import animationData from "../../../public/signin.json"; // Replace with the path to your Lottie animation JSON file
+import animationData from "../../../public/signin.json"; 
 
 const Login = () => {
   const { signIn, loader, setloader } = useContext(AuthContext);

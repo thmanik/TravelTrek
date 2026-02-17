@@ -16,19 +16,19 @@ const useStyles = makeStyles((theme) => ({
     backgroundImage: `url(${backgroundImage})`,
     backgroundSize: "cover",
     backgroundPosition: "center 89%",
-    padding: `${theme.spacing(3)}px 0`, // Adjusted padding here
+    padding: `${theme.spacing(3)}px 0`, 
     marginBottom: theme.spacing(2),
     textAlign: "center",
     backgroundColor: "rgba(20, 63, 64, 0.3)",
     color: "rgba(20, 63, 64, 0.8)",
     [theme.breakpoints.down("sm")]: {
-      padding: `${theme.spacing(2)}px 0`, // Adjusted padding for small screens
+      padding: `${theme.spacing(2)}px 0`, 
     },
   },
   title: {
     marginBottom: theme.spacing(1),
     [theme.breakpoints.down("sm")]: {
-      fontSize: "2rem", // Adjusted font size for small screens
+      fontSize: "2rem", 
     },
   },
   contentContainer: {
@@ -39,7 +39,7 @@ const useStyles = makeStyles((theme) => ({
       justifyContent: "space-between",
     },
     [theme.breakpoints.down("sm")]: {
-      flexDirection: "column", // Stack content in a column on small screens
+      flexDirection: "column", 
     },
   },
   content: {

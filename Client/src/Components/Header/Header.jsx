@@ -176,17 +176,17 @@ const Header = () => {
 
   return (
     <div>
-      {/* top header */}
+  
       <div className="lg:block hidden border-b bg-gray-50">
         <HeaderTopContent />
       </div>
 
-      {/* (visible on small screens) */}
+   
       <div className="bg-gray-50 lg:hidden ">
         {headerTop && <HeaderTopContent />}
       </div>
 
-      {/* bottom header */}
+      
       <div>
         <div>
           <AppBar
@@ -195,7 +195,7 @@ const Header = () => {
             style={{ backgroundColor: "transparent", color: "black" }}
           >
             <Toolbar className="flex items-center justify-between">
-              {/* Menu Icon for Small Screens */}
+            
               <IconButton
                 edge="start"
                 className="lg:hidden block"
@@ -216,7 +216,7 @@ const Header = () => {
                 </Link>
               </Typography>
 
-              {/* Responsive Links (visible on small screens) */}
+              
               <Modal
                 sx={{ display: { xs: "flex", lg: "none" } }}
                 open={menuOpen}
@@ -248,12 +248,12 @@ const Header = () => {
                 </Box>
               </Modal>
 
-              {/* Links (hidden on small screens) */}
+            
               <div className="hidden lg:flex gap-4">
                 <Navigation />
               </div>
 
-              {/* Button on the right */}
+         
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <Button
                   sx={{ display: { xs: "none", lg: "block" } }}

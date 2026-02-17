@@ -1,6 +1,5 @@
 import { Outlet } from "react-router-dom";
 import * as React from "react";
-import { useEffect, useState } from "react";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import MuiDrawer from "@mui/material/Drawer";
@@ -59,7 +58,7 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   alignItems: "center",
   justifyContent: "flex-end",
   padding: theme.spacing(0, 1),
-  // necessary for content to be below app bar
+  
   ...theme.mixins.toolbar,
 }));
 
@@ -111,7 +110,7 @@ export default function DashboardLayout() {
     setOpen(false);
   };
 
-  // Function to get the text for the AppBar based on the current route
+  
   const getAppBarText = () => {
    
     const pathname = location.pathname;
@@ -124,14 +123,14 @@ export default function DashboardLayout() {
         return "Add Counter";
       case "/dashboard/addSupervisor":
         return "Add Supervisor";
-      // ------------------------------
+    
       case "/dashboard/allbus":
         return "All Bus";
       case "/dashboard/allcounters":
         return "All Counter";
       case "/dashboard/allsupervisor":
         return "All Supervisor";
-      // Add more cases for other routes as needed
+     
       default:
         return "Add-Supervisor";
     }
